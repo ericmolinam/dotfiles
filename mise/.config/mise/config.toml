@@ -1,0 +1,12 @@
+[tools]
+aws-cli = "2"
+chamber = "3"
+gh = "2"
+helm = "3"
+jq = "1.8"
+node = "26"
+terraform = "1.11"
+yq = "4"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "terraform"]

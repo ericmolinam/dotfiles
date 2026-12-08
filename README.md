@@ -41,13 +41,14 @@ for file in .zshrc .gitconfig .gitignore_global; do
   fi
 done
 
-stow --simulate --verbose --no-folding --target="$HOME" git zsh
+stow --simulate --verbose --no-folding --target="$HOME" git zsh mise
 ```
 
-If the preview reports no conflicts, apply the links and restart the shell:
+If the preview reports no conflicts, apply the links, install the mise tools and restart the shell:
 
 ```sh
-stow --verbose --no-folding --target="$HOME" git zsh
+stow --verbose --no-folding --target="$HOME" git zsh mise
+mise install
 exec zsh -l
 ```
 
@@ -64,5 +65,5 @@ Unlink configuration:
 
 ```sh
 cd "$HOME/.dotfiles"
-stow --delete --no-folding --target="$HOME" git zsh
+stow --delete --no-folding --target="$HOME" git zsh mise
 ```

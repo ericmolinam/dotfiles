@@ -6,9 +6,12 @@
 
 # IDE / Editor artifacts
 .idea/
+.vscode/
+*.swp
 
 # Environment & Credentials
 .env
 .env.local
 *.tfstate
 *.tfstate.backup
+.terraform/

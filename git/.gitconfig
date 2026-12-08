@@ -8,9 +8,23 @@
 	pager = delta
 [pull]
 	rebase = false
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[diff]
+	colorMoved = default
 [interactive]
 	diffFilter = delta --color-only
 [delta]
 	navigate = true
 [merge]
 	conflictStyle = zdiff3
+[credential "https://github.com"]
+	helper =
+	helper = !$HOME/.local/share/mise/shims/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !$HOME/.local/share/mise/shims/gh auth git-credential

@@ -6,7 +6,7 @@ echo "Setting macOS defaults..."
 # Close any open System Preferences panes to prevent overrides
 osascript -e 'tell application "System Preferences" to quit' 2>/dev/null || true
 
-# Finder: show hidden files, all filename extensions
+# Finder: hide hidden files and filename extensions
 defaults write com.apple.finder AppleShowAllFiles -bool false
 defaults write NSGlobalDomain AppleShowAllExtensions -bool false
 

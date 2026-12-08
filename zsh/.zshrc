@@ -9,19 +9,22 @@ export LC_ALL=en_US.UTF-8
 export ZSH="$HOME/.oh-my-zsh"
 
 # https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-#ZSH_THEME="agnoster"
+# ZSH_THEME="agnoster"
 ZSH_THEME="eastwood"
 
 zstyle ':omz:update' mode auto      # update automatically without asking
 # zstyle ':omz:update' mode disabled  # disable automatic updates
 # zstyle ':omz:update' mode reminder  # just remind me to update when it's time
 
-ENABLE_CORRECTION="true"
+# ENABLE_CORRECTION="true"
 
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
-plugins=(git kube-ps1 aws zsh-autosuggestions)
+plugins=(git aws zsh-autosuggestions)
 source $ZSH/oh-my-zsh.sh
+
+HISTSIZE=50000
+SAVEHIST=50000
 
 # ========================
 # || User configuration ||
@@ -43,23 +46,32 @@ source $ZSH/oh-my-zsh.sh
 alias gp="git pull"
 alias gs="git status -sb"
 alias gl="git log --oneline -n 20"
+alias lgit="lazygit"
 alias l="ls -la"
 alias ll="ls -lh"
 alias k="kubectl"
+alias kprod="kubectl --context production-shared"
+alias kstg="kubectl --context staging-shared"
+alias sofp="sofka --readonly --context production-shared"
+alias sofs="sofka --readonly --context staging-shared"
+alias awslogin="aws sso login"
+alias awake="caffeinate -di"
+alias h="helm"
 alias tf="terraform"
 
-export PATH="$HOME/.local/bin:$PATH"
+export AWS_PROFILE=paysites
+export EDITOR=nvim
+export VISUAL=nvim
 
-export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+# /opt/homebrew/bin must come before /usr/local/bin, where Docker Desktop links its own kubectl.
+typeset -U path
+path=(
+  /opt/homebrew/bin
+  "$HOME/.local/bin"
+  "$HOME/.magnitude/bin"
+  $path
+)
 
-# >>> Magnitude CLI PATH >>>
-case "$PATH" in
-  "$HOME/.magnitude/bin"|"$HOME/.magnitude/bin":*) ;;
-  *) export PATH="$HOME/.magnitude/bin:$PATH" ;;
-esac
-# <<< Magnitude CLI PATH <<<
-
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+eval "$(mise activate zsh)"
+eval "$(zoxide init zsh)"
+source <(fzf --zsh)
